@@ -1,5 +1,5 @@
 """
-g3vm.studio: Interactive 3D WebGL/Canvas Geological Workstation, Portable HTML5 Studio Bundler,
+g3vm.studio: Interactive 3D HTML5 Canvas Geological Workstation, Portable HTML5 Studio Bundler,
 and Publication Showcase Renderer (`v0.7.0`).
 
 Provides Scenario 06 (`lunar_lava_tube_isru`) preset routing, Mode B Blind LOWO & Tuned Matérn-3/2 Kriging

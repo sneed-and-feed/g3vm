@@ -1,5 +1,5 @@
 """
-g3vm.viewer: Interactive 3D WebGL/Canvas Geological Workstation (Flask),
+g3vm.viewer: Interactive 3D HTML5 Canvas Geological Workstation (Flask),
 Zero-Install Portable HTML5 Studio Bundler, and High-Resolution Matplotlib
 Publication Showcase Renderer.
 

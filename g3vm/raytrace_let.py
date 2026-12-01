@@ -160,7 +160,10 @@ class PREMEarthModel:
         Evaluate 1D PREM velocities and density at radius r (km).
         Returns: (Vp [km/s], Vs [km/s], rho [g/cm^3]).
         """
-        r = float(np.clip(r, 0.0, self.R_EARTH))
+        r_raw = float(r)
+        if not math.isfinite(r_raw):
+            raise ValueError(f"PREM radius r must be finite, got {r!r}")
+        r = float(np.clip(r_raw, 0.0, self.R_EARTH))
         x = r / self.R_EARTH
 
         if r < self.R_ICB:

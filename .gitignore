@@ -1,7 +1,18 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+
+# C / native build artifacts
 *.so
+*.pyd
+*.dll
+*.dylib
+*.pdb
+*.exp
+*.dll.lib
+
+# Distribution / packaging
 .Python
 build/
 develop-eggs/
@@ -15,19 +26,36 @@ parts/
 sdist/
 var/
 wheels/
+share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
+
+# Pytest, linters & type checkers
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.env
 .venv/
 venv/
+env/
 ENV/
-.agents/
-.DS_Store
-*.npz
 
 # Lean build artifacts
 .lake/
 *.olean
 *.ilean
-*.c
+
+# Large binary data dumps
+*.npz
+
+# OS & Agent metadata
+.DS_Store
+Thumbs.db
+.agents/
+ORIGINAL_REQUEST.md

@@ -293,7 +293,14 @@ def compute_tti_phase_velocities(
     bx = torch.sin(theta) * torch.cos(phi)
 
     nz, ny, nx = ray_direction_zyx
-    n_norm = (nz * nz + ny * ny + nx * nx) ** 0.5 + 1e-12
+    if not (
+        torch.isfinite(torch.tensor([nz, ny, nx], dtype=torch.float64)).all().item()
+    ):
+        raise ValueError(f"ray_direction_zyx must be finite, got {ray_direction_zyx!r}")
+    n_sq = float(nz) * float(nz) + float(ny) * float(ny) + float(nx) * float(nx)
+    if n_sq <= 0.0:
+        raise ValueError(f"ray_direction_zyx must be non-zero, got {ray_direction_zyx!r}")
+    n_norm = n_sq ** 0.5
     nz, ny, nx = nz / n_norm, ny / n_norm, nx / n_norm
 
     cos_psi = torch.clamp(torch.abs(bz * nz + by * ny + bx * nx), 0.0, 1.0)

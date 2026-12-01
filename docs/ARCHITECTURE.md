@@ -15,14 +15,14 @@ Commercial 3D subsurface modeling suites rely on smooth Radial Basis Function (R
 | Geological Velocity Engine Component | DarkSnail Primitive | Exact Mathematical Invariant Applied |
 | :--- | :--- | :--- |
 | **Well-Log Horizon & Fault-Gouge Spike Extractor** | `BeltramiCallosalShell` (`BeltramiWellLogShell`) | Cross-shell exterior curl recovers sharp 1m to 3m lithology spikes along vertical and deviated/horizontal wells at `1.0000` (`0.00%` loss) while condensing homogeneous background intervals into Adelic medoids. |
-| **3D Implicit Stratigraphic & Salt-Body Field** | `ContinuousSpectralFieldReadout` (`ContinuousSpectralGeoField3D`) | 3D DCT-II cosine harmonics attenuated by the isotropic Adelic heat kernel $\gamma(S) \in [0.05, 1.0]$, paired with 3D 6-way Jordan-enclosure cavity masks and multi-bounce reflection rays. |
-| **Fault-Throw & Unconformity Tie-Breaker** | `SkewSymmetricTriadOperator` (`SkewSymmetricFaultTriad`) | Theorem 2.2 strictly breaks two-lithology ties across fault planes in the Lie algebra $\mathfrak{so}(C)$ with zero radial energy blowup (Theorem 2.3) and strict spherical invariance (Theorem 2.4). |
-| **Phase-Coherent Seismic Block Pooling** | `RoPE2DMedoidPooler` (`RoPE3DMedoidPooler`) | Theorem 2.5 preserves full wavefield phase norm $\lVert z_{\mathrm{med}} \rVert = 1$ across coarse-grid pooling where arithmetic patch averaging suffers strict phase attenuation. |
-| **Seismic Travel-Time Tomography Solver** | `synthesize_abelian_jacobian_plan` + `ZenoSurgicalAnomalyGate` | Precision-weighted Ridge and Orthogonal Matching Pursuit (OMP) over the ray-path Jacobian weighted by 1D marginal Wasserstein-1 distance and surgical $1 / N_{\mathrm{vox}}$ ray quantiles. |
-| **4D Time-Lapse Plume & Seasonal Splitter** | `TemporalClockContentSplitter` (`TemporalSurveyContinuitySplitter`) | Orthogonal decomposition $\mathcal H_{\mathrm{clock}} \oplus \mathcal H_{\mathrm{nope}}$ strips seasonal/tidal near-surface velocity drift while isolating invariant subsurface CO₂ or H₂ plume migration. |
-| **Tilted Anisotropic Stiffness Rotor (VTI/TTI)** | `ThomsenTTIElasticModulusEngine` (`g3vm/anisotropy.py`) | Theorem 2.7 lifts 3D bedding rotations $R \in \mathrm{SO}(3)$ into the 6D Kelvin-Mandel orthogonal group $M(R) \in \mathrm{SO}(6)$, rotating VTI stiffness tensors across folded strata with zero trace or Frobenius norm drift. |
-| **Coupled Seismic-Radar Dielectric Engine** | `OlhoeftStrangwayDielectricEngine` (`g3vm/geophysics.py`) | Maps 3D bulk density $\rho$, cryogenic water-ice fraction (`phi_ice`), ilmenite ore fraction (`w_Ilm`), and vacuum indicator (`chi_vac`) to real relative permittivity $\varepsilon_r'$, radar phase velocity (`v_EM`), and two-way vertical radar travel time (`TWT_radar`) via $Z$-slab chunking (`chunk_z = 16`). |
-| **Global Crust-to-Core 3D Raytracer & Double-Difference LET** | `PREMEarthModel`, `trace_3d_bent_ray` & `invert_double_difference_let` (`g3vm/raytrace_let.py`) | 3-point minimum-time pseudo-bending (`P`, `S`, `PmP`, `PcP`, `PKIKP` to $r_{\min} = 1124.62\text{ km}$) coupled with `H_clock (+) H_nope` origin-time/clock projection and $\mathfrak{so}(C)$ Cayley rotor anti-smearing (`0.000` smearing, `< 0.2 MB` active heap). |
+| 3D Implicit Stratigraphic & Salt-Body Field | `ContinuousSpectralFieldReadout` (`ContinuousSpectralGeoField3D`) | 3D DCT-II cosine harmonics attenuated by the isotropic Adelic heat kernel $\gamma(S) \in [0.05, 1.0]$, paired with 3D 6-way Jordan-enclosure cavity masks and multi-bounce reflection rays. |
+| Fault-Throw & Unconformity Tie-Breaker | `SkewSymmetricTriadOperator` (`SkewSymmetricFaultTriad`) | Theorem 2.2 strictly breaks two-lithology ties across fault planes in the Lie algebra $\mathfrak{so}(C)$ with zero radial energy blowup (Theorem 2.3) and strict spherical invariance (Theorem 2.4). |
+| Phase-Coherent Seismic Block Pooling | `RoPE2DMedoidPooler` (`RoPE3DMedoidPooler`) | Theorem 2.5 preserves full wavefield phase norm $\lVert z_{\mathrm{med}} \rVert = 1$ across coarse-grid pooling where arithmetic patch averaging suffers strict phase attenuation. |
+| Seismic Travel-Time Tomography Solver | `synthesize_abelian_jacobian_plan` + `ZenoSurgicalAnomalyGate` | Precision-weighted Ridge and Orthogonal Matching Pursuit (OMP) over the ray-path Jacobian weighted by 1D marginal Wasserstein-1 distance and surgical $1 / N_{\mathrm{vox}}$ ray quantiles. |
+| 4D Time-Lapse Plume & Seasonal Splitter | `TemporalClockContentSplitter` (`TemporalSurveyContinuitySplitter`) | Orthogonal decomposition $\mathcal H_{\mathrm{clock}} \oplus \mathcal H_{\mathrm{nope}}$ strips seasonal/tidal near-surface velocity drift while isolating invariant subsurface CO₂ or H₂ plume migration. |
+| Tilted Anisotropic Stiffness Rotor (VTI/TTI) | `ThomsenTTIElasticModulusEngine` (`g3vm/anisotropy.py`) | Theorem 2.7 lifts 3D bedding rotations $R \in \mathrm{SO}(3)$ into the 6D Kelvin-Mandel orthogonal group $M(R) \in \mathrm{SO}(6)$, rotating VTI stiffness tensors across folded strata with zero trace or Frobenius norm drift. |
+| Coupled Seismic-Radar Dielectric Engine | `OlhoeftStrangwayDielectricEngine` (`g3vm/geophysics.py`) | Maps 3D bulk density $\rho$, cryogenic water-ice fraction (`phi_ice`), ilmenite ore fraction (`w_Ilm`), and vacuum indicator (`chi_vac`) to real relative permittivity $\varepsilon_r'$, radar phase velocity (`v_EM`), and two-way vertical radar travel time (`TWT_radar`) via $Z$-slab chunking (`chunk_z = 16`). |
+| Global Crust-to-Core 3D Raytracer & Double-Difference LET | `PREMEarthModel`, `trace_3d_bent_ray` & `invert_double_difference_let` (`g3vm/raytrace_let.py`) | 3-point minimum-time pseudo-bending (`P`, `S`, `PmP`, `PcP`, `PKIKP` to $r_{\min} = 1124.62\text{ km}$) coupled with `H_clock (+) H_nope` origin-time/clock projection and $\mathfrak{so}(C)$ Cayley rotor anti-smearing (`0.000` smearing, `< 0.2 MB` active heap). |
 
 ---
 
@@ -209,7 +209,7 @@ S_{\mathrm{curl}}(z, y, x) = \lVert \nabla V_p(z, y, x) \times \mathbf n_{\mathr
 ### 2.7 Z-Slab Chunked 3D Spectral & Triad Evaluation (`chunk_z = 16`)
 
 Materializing a 201-channel 3D spectral basis $\Phi_{\mathrm{spec}} \in \mathbb R^{Z \times Y \times X \times 201}$ simultaneously across $128^3$ voxels would allocate over `1.68 GB` per intermediate tensor.
-In `v0.3.0`, `ContinuousSpectralGeoField3D`, `DarkSnailGeo3DVelocityModeler`, and `ThomsenTTIElasticModulusEngine` precompute the 1D axial DCT-II cosine tables along $Z, Y, X$ in $O(Z + Y + X)$ memory and iterate over depth slabs $z_0 \in \{0, \Delta Z, 2\Delta Z, \dots, Z\}$ with default slab thickness $\Delta Z = 16$:
+In `v0.3.0`, `ContinuousSpectralGeoField3D`, `DarkSnailGeo3DVelocityModeler`, and `ThomsenTTIElasticModulusEngine` precompute the 1D axial DCT-II cosine tables along $Z, Y, X$ in $O(Z + Y + X)$ memory and iterate over depth slabs `z_0 in \(0, Delta Z, 2Delta Z, ..., Z\)` with default slab thickness $\Delta Z = 16$:
 
 ```math
 \ell_{\mathrm{post}}(c) = \ell_{\mathrm{sym}}(c) + \gamma_{\mathrm{triad}} \sum_{i=1}^M \sum_{k=1}^C \left(W_{i, c, k} - W_{i, k, c}\right) u_{\mathrm{fault}, i}\, v_{\mathrm{comp}, k}
@@ -225,7 +225,7 @@ Because both Kahan/Parlett tangent projection and row-independent 1-ULP orthogon
 
 1. **Injection Well `16A(78)-32` Directional Survey (`data/utah_forge/well_16A_78_32.dev`, GDR Submissions 1216 & 1283, DOIs `10.15121/1632156`, `10.15121/1776602`)**:
    Spudded vertically through `4,700 ft` (`1,432.6 m`) of unconsolidated Milford Valley basin-fill sediments ($V_p \in [2.42, 2.98]\text{ km/s}$) before penetrating Tertiary crystalline granitoid basement
-   ($V_p \in [5.82, 5.85]\text{ km/s},\; V_s \approx 3.42\text{ km/s},\; \rho \approx 2.72\text{ g/cm}^3$) across the inclined Opal Mound fault unconformity. Kicks off at `5,900 ft` MD (`1,798.3 m`), building at $5.0^\circ / 100\text{ ft}$ along $105^\circ$ azimuth to a $65^\circ$ tangent at `7,268 ft` MD (`2,215.3 m`), reaching `10,987 ft` MD (`3,348.8 m`, `8,560 ft` TVD).
+   (`V_p in [5.82, 5.85] km/s, V_s ~= 3.42 km/s, rho ~= 2.72 g/cm^3`) across the inclined Opal Mound fault unconformity. Kicks off at `5,900 ft` MD (`1,798.3 m`), building at $5.0^\circ / 100\text{ ft}$ along $105^\circ$ azimuth to a $65^\circ$ tangent at `7,268 ft` MD (`2,215.3 m`), reaching `10,987 ft` MD (`3,348.8 m`, `8,560 ft` TVD).
 2. **Production Doublet Well `16B(78)-32` Survey (`data/utah_forge/well_16B_78_32.dev`, GDR Submissions 1516 & 1531, DOIs `10.15121/1998591`, `10.15121/2001059`)**:
    Drilled `300 ft` (`91.44 m`) parallel to and directly above injector `16A(78)-32` along the same $105^\circ$ azimuth and $65^\circ$ tangent, reaching `10,947 ft` MD (`3,336.6 m`, `8,357 ft` TVD).
 3. **Wireline Dipole Sonic & Anisotropy Log (`data/utah_forge/well_16A_78_32_sonic.las`, GDR Submission 1292, DOI `10.15121/1777912`)**:
@@ -299,7 +299,7 @@ V_p(\mathbf x) = V_{p,\mathrm{PREM}}(\lVert \mathbf x \rVert) \cdot \left(1 + \d
 ```
 g3vm/
 ├── formalization/
-│   └── OcclusionTriad.lean      # Lean 4 formalization of skew-symmetric triad, spherical cascade, RoPE medoids, SO(6) Kelvin-Mandel stiffness/Morse shielding & 3D MHD isomorphism (0 sorry, 815 lines)
+│   └── OcclusionTriad.lean      # Lean 4 formalization of skew-symmetric triad, spherical cascade, RoPE medoids, SO(6) Kelvin-Mandel stiffness/Morse shielding & 3D MHD isomorphism (0 sorry, 822 lines)
 ├── data/
 │   ├── utah_forge/              # Public-domain US DOE Utah FORGE EGS Doublet field files (< 235 KB)
 │   └── lunar_isru/              # Apollo 17 LSPE, Kaguya LRS & VIPER-TRIDENT LAS 2.0 / .dev logs (< 115 KB)
@@ -313,7 +313,7 @@ g3vm/
 │   ├── raytrace_let.py      # 3D minimum-time bent raytracer (P, S, PmP, PcP, PKIKP), PREMEarthModel & BlindG3VM-LET engine (v0.7.0)
 │   ├── io.py                # Out-of-core np.memmap SEG-Y streaming, Beltrami downsampling, LAS 2.0 (incl. EPS_R/V_EM) & .dev I/O
 │   ├── scenarios.py         # 7 benchmark scenarios (incl. utah_forge_egs_doublet, lunar_lava_tube_isru & global_spherical_let_earth)
-│   ├── studio.py            # WebGL/Canvas 3D Studio & portable HTML5 bundler facade
+│   ├── studio.py            # HTML5 Canvas 3D Studio & portable HTML5 bundler facade
 │   ├── viewer.py            # Flask 3D Studio backend, portable HTML5 bundler, Matplotlib showcase figures
 │   ├── cli.py               # Cross-platform CLI (serve, benchmark, bundle-html, export, ingest-las, ingest-segy)
 │   └── static/
@@ -337,4 +337,4 @@ g3vm/
 
 - **Pure PyTorch + NumPy + SciPy Vectorized Core**: All 3D spectral transforms, 6-way cumulative Jordan integrals, $\mathfrak{so}(C)$ triad projections, $\mathfrak{so}(6)$ Kelvin-Mandel stiffness rotors, 3D bent raytracing (`raytrace_let.py`), and out-of-core `LAS 2.0` / `SEG-Y Rev 1` `np.memmap` parsers execute without custom C++/Fortran compilation steps and stay well under `35 MB` of peak evaluation heap (`< 0.2 MB` during `BlindG3VM-LET` inversion).
 - **Frozen Binary Support (`PyInstaller`)**: `g3vm/viewer.py` resolves static assets through `sys._MEIPASS` when packaged as a single-file executable (`--onefile`), and `g3vm/cli.py` automatically launches the local 3D Web Studio and opens the user's default browser when double-clicked on Windows, macOS, or Linux.
-- **Zero-Install Portable HTML5 Studio (`g3vm bundle-html`)**: Pre-computes all 7 benchmark scenarios (including `utah_forge_egs_doublet`, `lunar_lava_tube_isru`, and `global_spherical_let_earth`) and embeds the interactive 3D WebGL/Canvas studio into a single self-contained `.html` file (`studio/g3vm_portable_studio.html`) that runs offline in any browser with zero Python or library installation.
+- **Zero-Install Portable HTML5 Studio (`g3vm bundle-html`)**: Pre-computes all 7 benchmark scenarios (including `utah_forge_egs_doublet`, `lunar_lava_tube_isru`, and `global_spherical_let_earth`) and embeds the interactive 3D HTML5 Canvas studio into a single self-contained `.html` file (`studio/g3vm_portable_studio.html`) that runs offline in any browser with zero Python or library installation.
